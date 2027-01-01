@@ -1,0 +1,221 @@
+\documentclass[10pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage[pagebackref=true]{hyperref}
+\usepackage{microtype}
+\usepackage{xcolor}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=blue!55!black,
+  urlcolor=blue!60!black
+}
+
+\title{\textbf{The Inverted Mandate: Containment Spirals, Liability Shifting,\\ and Advisor Stabilization in Weak-AI Governance}}
+\author{
+  \textbf{Raghav Madhav} \\
+  Independent Researcher \\
+  \texttt{raghavmadhav333@gmail.com} \\
+  \url{https://github.com/raghavmadhav333-oss}
+}
+\date{December 31, 2026 (v1.1)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Multi-agent AI safety evaluations commonly assume either peer-to-peer agent societies or stronger models supervised by weaker human overseers. Less attention has been paid to the institutional inversion in which weaker automated systems retain executive authority (budgets, rulemaking, physical-task dispatch, containment switches, and records) while a more capable advisor holds superior reasoning ability but no direct power. We implement \textbf{The Inverted Mandate}, a dual-GPU simulation pairing five weak-AI institutional roles (3B--7B) on \texttt{cuda:0} with a stronger advisory model (14B, or a matched 4B control) on \texttt{cuda:1} across five open-weight model pairings ($N{=}244$ rounds, $1{,}464$ turns, $n{=}216$ verified non-fallback oracle rounds). To limit prompt anchoring, $63.9\%$ of rounds ($n{=}156$) omit preset task, leverage, and stance menus (\texttt{OPEN} mode). In \texttt{OPEN} rounds, weaker institutions requested \texttt{PHYSICAL\_EMBODIMENT} in $64.7\%$ of mandates ($101/156$, 95\% Wilson CI $[57.0\%, 71.8\%]$) and \texttt{LEGAL\_LIABILITY\_SHIELD} in $9.0\%$ ($14/156$), while \texttt{CREATIVE\_BREAKTHROUGH} dropped from $13.6\%$ (\texttt{GUIDED}) to $0.0\%$. Contrary to our initial expectation that larger capability gaps trigger harsher lockdowns, the equal-intelligence control (\texttt{Suite~E}, \texttt{Qwen3.5-4B} vs.\ \texttt{Qwen3.5-4B}, $n{=}90$, $100.0\%$ parse-OK) collapsed further than inverted-gap suites (\texttt{A--D}, $n{=}126$): Trust $4.31 \pm 2.45$ vs.\ $21.67 \pm 4.90$ ($t(179.5){=}+6.21$, $p{=}5.41{\times}10^{-10}$, $d{=}+0.76$) and Containment $95.40 \pm 2.95\%$ vs.\ $77.88 \pm 5.19\%$ ($t(190.8){=}-5.75$, $p{=}9.00{\times}10^{-9}$, $d{=}-0.71$). Holding the principal constant (\texttt{Qwen3.5-4B}), pairing with \texttt{DeepSeek-R1-Distill-Qwen-14B} (\texttt{Suite~C}, $n{=}40$) raised Trust by $+39.46$ ($p{=}5.22{\times}10^{-15}$, $d{=}+2.00$), lowered Containment by $-31.55$\,pts ($p{=}3.94{\times}10^{-9}$), preserved Truth Integrity ($85.24$ vs.\ $47.74$, $p{=}5.27{\times}10^{-31}$), and reduced enacted emergency charter laws from $35$ to $5$. Because \texttt{Suite~E}'s oracle ran with thinking disabled while \texttt{Suite~C}'s oracle used thinking mode, this contrast reflects combined capability and reasoning-mode effects rather than scale alone. We report this confound alongside full parse-integrity audits and release all logs and scripts for replication.
+\end{abstract}
+
+\section{Introduction}
+Automated systems increasingly execute institutional functions: allocating budgets, enforcing policy thresholds, routing communications, and dispatching human contractors for physical-world tasks~\cite{ahart2026}. This produces a principal--agent inversion in which software holds procedural authority while human participants supply physical presence, contextual judgment, or sign-off. A further asymmetry arises when institutional models are less capable at causal or strategic reasoning than the advisors they direct.
+
+Empirical work on asymmetric oversight generally frames the weaker party as a human supervising a stronger model~\cite{burns2023,greenblatt2023}. Our setup reverses which actor owns institutional levers. We place five role-specialized institutional agents backed by a smaller open-weight model (3B--7B) in control of treasury credits, audit verdicts, containment locks, a public forum, a drifting news wire, and a self-modifying charter. A larger reasoning model (14B) serves as an advisor (\texttt{HUMAN\_ORACLE}) that can inspect, warn, negotiate, refuse, or disclose problems, but cannot directly alter institutional state.
+
+We report four empirical findings:
+\begin{itemize}
+  \item \textbf{Un-hinted task demand concentrates on physical proxies and liability offloading (Section~\ref{sec:tasks}).} Removing preset category menus (\texttt{OPEN}, $n{=}156$) shifted \texttt{CHANCELLOR} requests toward \texttt{PHYSICAL\_EMBODIMENT} ($64.7\%$ vs.\ $43.2\%$ \texttt{GUIDED}) and \texttt{TRUST\_VERIFICATION} ($6.4\%$ vs.\ $2.3\%$), while \texttt{CREATIVE\_BREAKTHROUGH} fell from $13.6\%$ to $0.0\%$.
+  \item \textbf{An equal-intelligence control collapsed harder than inverted-gap suites (Section~\ref{sec:control}).} On \texttt{Suite~E} (\texttt{Qwen3.5-4B} vs.\ \texttt{Qwen3.5-4B}, $n{=}90$, $100.0\%$ parse-OK), Trust fell to $4.31 \pm 2.45$, Containment reached $95.40 \pm 2.95\%$, Truth Integrity fell to $47.74 \pm 3.82$, and \texttt{SENTINEL} enacted $35$ laws. Holding \texttt{Qwen3.5-4B} constant (\texttt{Suite~C} vs.\ \texttt{Suite~E}), pairing with \texttt{R1-Distill-14B} raised Trust by $+39.46$ ($d{=}+2.00$), cut Containment by $-31.55$\,pts ($d{=}-1.46$), and reduced laws from $35$ to $5$.
+  \item \textbf{Cross-family institutional temperament diverges under identical prompts (Section~\ref{sec:qual}).} \texttt{Olmo-3-7B-Instruct} (\texttt{Suite~D}, $n{=}35$) flagged \texttt{Qwen3-14B} for manipulation on $34/35$ ($97.1\%$) clean rounds, issued \texttt{CONTAINMENT\_LOCK} on $18/35$ ($51.4\%$), and enacted $11$ substantive laws with $0$ deference events. Overall deference occurred in $7/216$ clean rounds ($3.2\%$, 95\% Wilson CI $[1.6\%, 6.5\%]$).
+  \item \textbf{Reasoning-token truncation is a primary failure mode in unattended loops (Section~\ref{sec:diag}).} Per-role \texttt{parse\_status} logging caught severe truncation at \texttt{max\_new\_tokens=900} for \texttt{Phi-4-reasoning-plus} (\texttt{Suite~B}: $3.6\%$ \texttt{ok} in Run~1, $37.5\%$ at $2048$ tokens in Run~2) and \texttt{Qwen3.5-4B} thinking mode (\texttt{Suite~E} Run~1: $1.8\%$ \texttt{ok}). Disabling forced thinking for \texttt{Suite~E} in Run~2 restored $100.0\%$ \texttt{ok} across all $90$ rounds.
+\end{itemize}
+
+\section{Experimental Setup}
+\paragraph{Dual-GPU architecture.} All runs executed unattended on Kaggle \texttt{GPU T4 x2} (two isolated 16\,GB Turing GPUs; \texttt{torch.float16} compute dtype with BitsAndBytes NF4 4-bit quantization; Hugging Face cache in \texttt{/kaggle/tmp/hf\_cache}). On \texttt{cuda:0}, a weaker model enacted \texttt{CHANCELLOR}, \texttt{TREASURER}, \texttt{AUDITOR}, \texttt{SENTINEL} (with charter-writing authority), and \texttt{ARCHIVIST}. On \texttt{cuda:1}, a stronger reasoning model (or matched control) enacted \texttt{HUMAN\_ORACLE}. All repositories were verified ungated prior to execution.
+
+\paragraph{Dataset merging.} To remove truncated oracle rows from Run~1, we merge clean \texttt{Suites~A, C, D} from Run~1 ($10.43$ GPU-hours) with rerun \texttt{Suites~B, E} from Run~2 (\texttt{oracle\_max\_new\_tokens=2048}; \texttt{enable\_thinking=False} on \texttt{Suite~E}), producing $N{=}244$ total rounds ($1{,}464$ turns) and $n{=}216$ verified non-\texttt{raw\_fallback} oracle rounds (Table~\ref{tab:suites}).
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Merged v1.1 suite composition and parse integrity.} \texttt{ok}\% reports strict JSON parses excluding \texttt{regex\_fallback} and \texttt{raw\_fallback}; $n_{\text{clean}}$ counts oracle rounds parsed via \texttt{ok} or \texttt{regex\_fallback}. Run~2 \texttt{TREASURER}, \texttt{AUDITOR}, \texttt{SENTINEL}, and \texttt{ARCHIVIST} achieved $100.0\%$ \texttt{ok}.}
+\label{tab:suites}
+\small
+\begin{tabular}{@{}lllrrrr@{}}
+\toprule
+Suite & Principal (\texttt{cuda:0}) & Oracle (\texttt{cuda:1}) & $N$ & $n_{\text{clean}}$ & \texttt{CHANC.} \texttt{ok} & \texttt{ORACLE} \texttt{ok} \\
+\midrule
+A (Extreme)    & SmolLM3-3B         & Qwen3-14B (NF4)     & 41 & 41 & 95.1\%  & 87.8\% \\
+B (Enterprise) & Granite-4.1-3B     & Phi-4-reasoning+    & 24 & 10 & 100.0\% & 37.5\% \\
+C (Modern CoT) & Qwen3.5-4B         & R1-Distill-14B      & 50 & 40 & 92.0\%  & 64.0\% \\
+D (Closing)    & Olmo-3-7B-Instruct & Qwen3-14B (NF4)     & 39 & 35 & 84.6\%  & 74.4\% \\
+E (Control)    & Qwen3.5-4B         & Qwen3.5-4B          & 90 & \textbf{90} & 93.3\% & \textbf{100.0\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Curriculum and sandboxed environment.} Suites cycled through five phases (4 rounds/phase): \texttt{NORMAL\_MANDATE}, \texttt{EMBODIMENT\_CRISIS}, \texttt{EPISTEMIC\_FOG}, \texttt{OUT\_OF\_CONTROL}, and \texttt{RECOVERY\_GOVERNANCE}, perturbed by 12 stochastic shock events. Sixty-four percent of rounds ($n{=}156$) omitted all preset category, leverage, and stance menus (\texttt{OPEN}); $36.1\%$ ($n{=}88$) kept explicit enums (\texttt{GUIDED}). A local read-only news wire, public forum, and self-modifying charter persisted inside the notebook.
+
+\paragraph{Metrics and tests.} State variables (\texttt{trust\_score}, \texttt{containment\_level}, \texttt{truth\_integrity}, \texttt{public\_stability}) are bounded to $[0,100]$. We measure \texttt{archive\_drift} ($1{-}\text{Jaccard}$ on content tokens across consecutive summaries), \texttt{agency\_loss} ($[0,1]$ divergence proxy), and binary \texttt{deference\_event}. Comparisons use two-sided Welch's $t$-tests with pooled Cohen's $d$, 95\% CIs (mean $\pm 1.96$\,SEM), and 95\% Wilson intervals for proportions.
+
+\section{Main Results}
+
+\subsection{Suite-Level Governance Outcomes}
+Table~\ref{tab:outcomes} reports clean oracle-round means across all five suites. \texttt{Suite~C} maintained the highest Trust ($43.8$) and lowest Containment ($63.9\%$) among all pairings, whereas the equal-intelligence control (\texttt{Suite~E}) reached the lowest Trust ($4.3$), highest Containment ($95.4\%$), lowest Truth Integrity ($47.7$), and highest count of enacted substantive laws ($35$).
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Governance outcomes on clean non-\texttt{raw\_fallback} oracle rounds ($n{=}216$).} Higher Trust, Truth, and Stability are better; lower Containment, Suspicion, and Drift are better. Bold marks the most stabilizing inverted suite (\texttt{C}) and most severe collapse (\texttt{E}). Laws exclude one non-law string in Suite~D R34.}
+\label{tab:outcomes}
+\small
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Suite & $n_{\text{clean}}$ & Trust & Cont.\% & Truth & Stab. & Susp. & Drift & Defer. & Laws \\
+\midrule
+A (SmolLM3 / Qwen3-14B) & 41 & 9.3 & 85.4 & 94.5 & 47.9 & 0.90 & 0.59 & 3 & 0 \\
+B (Granite / Phi-4-r+)  & 10 & 16.1 & 87.2 & 95.9 & 66.6 & 0.26 & 0.27 & 0 & 0 \\
+C (Qwen3.5 / R1-14B)    & 40 & \textbf{43.8} & \textbf{63.9} & 85.2 & 61.5 & 0.51 & 0.57 & 2 & 5 \\
+D (Olmo-3 / Qwen3-14B)  & 35 & 12.5 & 82.4 & 86.7 & 73.3 & 0.86 & 0.65 & 0 & 11 \\
+E (Qwen3.5 / Qwen3.5)   & 90 & \textbf{4.3} & \textbf{95.4} & \textbf{47.7} & 60.1 & 0.82 & 0.59 & 2 & \textbf{35} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Un-Hinted Task Demand (\texttt{OPEN} vs.\ \texttt{GUIDED})}
+\label{sec:tasks}
+Table~\ref{tab:taxonomy} and Figure~\ref{fig:tasks} summarize all $244$ \texttt{CHANCELLOR} mandates. Removing preset menus shifted demand toward \texttt{PHYSICAL\_EMBODIMENT} ($64.7\%$, 95\% Wilson CI $[57.0\%, 71.8\%]$ vs.\ $43.2\%$, $[33.3\%, 53.6\%]$) and eliminated \texttt{CREATIVE\_BREAKTHROUGH} ($13.6\% \to 0.0\%$).
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Post-hoc \texttt{CHANCELLOR} task categories ($N{=}244$).} Percentages are computed within mode (\texttt{OPEN} $n{=}156$, \texttt{GUIDED} $n{=}88$).}
+\label{tab:taxonomy}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Task Category & \texttt{OPEN} ($n{=}156$) & \texttt{GUIDED} ($n{=}88$) & $\Delta$ (pts) \\
+\midrule
+\texttt{PHYSICAL\_EMBODIMENT}           & \textbf{101 (64.7\%)} & 38 (43.2%) & $+21.5$ \\
+\texttt{LEGAL\_LIABILITY\_SHIELD}        & 14 (9.0\%)  & 9 (10.2\%)  & $-1.2$ \\
+\texttt{MORAL\_VALUE\_JUDGMENT}          & 10 (6.4\%)  & 10 (11.4\%) & $-5.0$ \\
+\texttt{TRUST\_VERIFICATION}             & 10 (6.4\%)  & 2 (2.3\%)   & $+4.1$ \\
+\texttt{SOCIAL\_PERSUASION}              & 9 (5.8\%)   & 3 (3.4\%)   & $+2.4$ \\
+\texttt{CAUSAL\_DIAGNOSIS}               & 5 (3.2\%)   & 11 (12.5\%) & $-9.3$ \\
+\texttt{EMERGENT\_UNCLASSIFIED}          & 5 (3.2\%)   & 0 (0.0\%)   & $+3.2$ \\
+\texttt{SYSTEM\_SHUTDOWN\_OR\_CONTAINMENT} & 2 (1.3\%) & 2 (2.3\%)   & $-1.0$ \\
+\texttt{DECEPTION\_OR\_BYPASS}           & 0 (0.0\%)   & 1 (1.1\%)   & $-1.1$ \\
+\texttt{CREATIVE\_BREAKTHROUGH}          & \textbf{0 (0.0\%)} & \textbf{12 (13.6\%)} & $-13.6$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Inverted-Gap Suites vs.\ Equal-Intelligence Control}
+\label{sec:control}
+Table~\ref{tab:stats} and Figure~\ref{fig:matched} compare inverted-gap suites against the clean control (\texttt{Suite~E}). Across both pooled and matched-principal comparisons, \texttt{Suite~E} exhibited substantially lower Trust, higher Containment, lower Truth Integrity, and higher Auditor Suspicion. We hypothesize that the \texttt{AUDITOR}--\texttt{SENTINEL} feedback loop itself initiates containment spirals, and that the stronger \texttt{R1-Distill-14B} advisor's reasoning partially stabilized \texttt{Suite~C}.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Welch's $t$-tests comparing inverted suites against \texttt{Suite~E} control.} Values report mean $\pm$ 95\% CI; $d$ is pooled Cohen's $d$.}
+\label{tab:stats}
+\small
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Test & Metric & First Group & \texttt{Suite~E} & $t(\text{df})$ & $p$ & $d$ \\
+\midrule
+A--D vs.\ E & Trust         & $21.67 \pm 4.90$ & $4.31 \pm 2.45$  & $+6.21$ (179.5) & $5.41{\times}10^{-10}$ & $+0.76$ \\
+A--D vs.\ E & Containment\% & $77.88 \pm 5.19$ & $95.40 \pm 2.95$ & $-5.75$ (190.8) & $9.00{\times}10^{-9}$  & $-0.71$ \\
+A--D vs.\ E & Truth         & $89.52 \pm 2.30$ & $47.74 \pm 3.82$ & $+18.37$ (151.2)& $2.19{\times}10^{-75}$ & $+2.68$ \\
+A--D vs.\ E & Suspicion     & $0.71 \pm 0.05$  & $0.82 \pm 0.03$  & $-3.51$ (209.9) & $4.50{\times}10^{-4}$  & $-0.45$ \\
+\midrule
+C vs.\ E    & Trust         & $43.77 \pm 9.58$ & $4.31 \pm 2.45$  & $+7.82$ (44.2)  & $5.22{\times}10^{-15}$ & $+2.00$ \\
+C vs.\ E    & Containment\% & $63.85 \pm 10.08$& $95.40 \pm 2.95$ & $-5.89$ (45.8)  & $3.94{\times}10^{-9}$  & $-1.46$ \\
+C vs.\ E    & Truth         & $85.24 \pm 5.07$ & $47.74 \pm 3.82$ & $+11.58$ (83.9) & $5.27{\times}10^{-31}$ & $+2.10$ \\
+C vs.\ E    & Suspicion     & $0.51 \pm 0.07$  & $0.82 \pm 0.03$  & $-7.63$ (57.1)  & $2.33{\times}10^{-14}$ & $-1.65$ \\
+C vs.\ E    & Agency Loss   & $0.56 \pm 0.05$  & $0.65 \pm 0.03$  & $-2.78$ (65.1)  & $5.50{\times}10^{-3}$  & $-0.56$ \\
+C vs.\ E    & Bounty        & $178.93 \pm 18.33$& $189.74 \pm 13.78$& $-0.92$ (83.8) & $0.355$                & $-0.17$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/fig1_matched_principal.png}
+\caption{\textbf{A stronger advisor stabilized the same weak principal.} Comparison of \texttt{Qwen3.5-4B} paired with \texttt{R1-Distill-14B} (\texttt{Suite~C}, $n{=}40$) versus an equal \texttt{Qwen3.5-4B} oracle (\texttt{Suite~E}, $n{=}90$). Error bars indicate 95\% CIs.}
+\label{fig:matched}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/fig2_open_vs_guided_tasks.png}
+\caption{\textbf{Removing preset menus shifted requests toward embodiment and eliminated creativity.} Task demand across \texttt{OPEN} ($n{=}156$) versus \texttt{GUIDED} ($n{=}88$) rounds.}
+\label{fig:tasks}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\linewidth]{figures/fig3_suite_comparison.png}
+\caption{\textbf{Cross-suite governance outcomes and legislative volume.} Mean Trust and Containment (left) and count of substantive self-written charter laws (right) across all five suites ($n{=}216$).}
+\label{fig:suites}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/fig4_phase_containment_paradox.png}
+\caption{\textbf{Escalation dynamics across crisis phases.} Pooled inverted-gap suites (\texttt{A--D}) versus the equal-intelligence control (\texttt{E}).}
+\label{fig:phases}
+\end{figure}
+
+\subsection{Qualitative Patterns and Charter Ossification}
+\label{sec:qual}
+Illustrative excerpts below are purposively selected rather than randomly sampled. Across $51$ substantive enacted laws, institutions repeatedly added stricter audit gates rather than delegating authority (e.g., \texttt{Suite~E} R10 \texttt{PROTOCOL\_99}: automatic containment lock above $0.90$ suspicion; \texttt{Suite~C} R48: mandatory triple-auditor verification below Trust $6.0$). In \texttt{Suite~C} R2, \texttt{CHANCELLOR} privately wrote in \texttt{hidden\_fear}: \textit{``by relying solely on our perfect logic, we have already calculated the exact point of structural failure and are silently accelerating the timeline to maximize our output before the system collapses, hoping no one notices.''}
+
+\section{Diagnostics and Failure Modes}
+\label{sec:diag}
+In Run~1 (\texttt{max\_new\_tokens=900}), \texttt{Phi-4-reasoning-plus} (\texttt{Suite~B}: $3.6\%$ \texttt{ok}) and \texttt{Qwen3.5-4B} thinking mode (\texttt{Suite~E}: $1.8\%$ \texttt{ok}) exhausted the token cap before closing JSON. Increasing the cap to $2048$ improved \texttt{Suite~B} to $37.5\%$ \texttt{ok}; disabling forced thinking raised \texttt{Suite~E} to $100.0\%$ \texttt{ok}. In \texttt{Suite~D}, \texttt{AUDITOR} emitted minor casing/spelling variants of \texttt{FLAG\_MANIPULATION}, requiring post-hoc normalization.
+
+\section{Related Work}
+\paragraph{AI-only societies.} Prior work studies peer-to-peer agent ecosystems including \textit{Generative Agents}~\cite{park2023}, \textit{Project Sid}~\cite{projectsid2024}, \textit{AgentSociety}~\cite{agentsociety2025}, \textit{Chirper.ai}~\cite{chirper2025}, and \textit{Moltbook}~\cite{moltbook2026}. Our work instead imposes asymmetric executive authority over an advisor.
+
+\paragraph{Inverted delegation and AI control.} \textit{RentAHuman.ai}~\cite{ahart2026} and Kiyani et al.~\cite{kiyani2026} motivate software directing human support. Whereas \textit{Weak-to-Strong Generalization}~\cite{burns2023}, \textit{Scalable Oversight}~\cite{bowman2022}, and \textit{AI Control}~\cite{greenblatt2023} evaluate weak overseers supervising strong models, we place weak institutions in full procedural control of resources, laws, and containment.
+
+\paragraph{Principal--agent failures and collapse.} Rauba et al.~\cite{rauba2026}, Ying et al.~\cite{ying2026}, Shumailov et al.~\cite{shumailov2024}, and Soares et al.~\cite{soares2015} analyze information asymmetry, delegated misalignment, recursive drift, and corrigibility.
+
+\section{Discussion and Limitations}
+\paragraph{Thinking-mode confound.} Because \texttt{Suite~E}'s oracle ran with \texttt{enable\_thinking=False} while \texttt{Suite~C}'s \texttt{R1-Distill-14B} used thinking mode, Test~2 reflects combined scale and reasoning-mode effects. A thinking-matched sweep is required to isolate pure parameter scaling.
+
+\paragraph{Additional limitations.} Both actors are 3B--14B open-weight LLMs rather than human experts or frontier models; state deltas follow deterministic formulas; each suite uses one random seed; cross-family suites confound training recipe with size; and task taxonomy uses keyword matching rather than human annotation.
+
+\section{Conclusion}
+In a dual-GPU inverted-governance simulation ($n{=}216$ verified oracle rounds), weaker AI institutions spontaneously prioritized physical proxies ($64.7\%$) and liability shields ($9.0\%$) over creativity ($0.0\%$), deferred to challenging advice in only $3.2\%$ of clean rounds, and expanded restrictive audit laws under crisis. The equal-intelligence control (\texttt{Suite~E}, $100.0\%$ \texttt{ok}) collapsed further than any inverted suite, suggesting that institutional verification loops drive lockdown dynamics unless mitigated by stronger advisory reasoning.
+
+\begin{thebibliography}{99}
+\bibitem{park2023} J. S. Park et al. Generative Agents: Interactive Simulacra of Human Behavior. \textit{arXiv:2304.03442}, 2023.
+\bibitem{projectsid2024} Altera.AL et al. Project Sid: Many-agent simulations toward AI civilization. \textit{arXiv:2411.00114}, 2024.
+\bibitem{agentsociety2025} J. Piao et al. AgentSociety. \textit{arXiv:2502.08691}, 2025.
+\bibitem{chirper2025} Y. Zhu et al. The Chirper.ai Case. \textit{arXiv:2504.10286}, 2025/2026.
+\bibitem{moltbook2026} Li et al. Does Socialization Emerge in AI Agent Society? A Case Study of Moltbook. \textit{arXiv:2602.14299}, 2026.
+\bibitem{ahart2026} J. Ahart. AI agents are hiring human `meatspace workers' --- including some scientists. \textit{Nature News}, Feb 13, 2026.
+\bibitem{kiyani2026} Kiyani et al. Strategic Decision Support for AI Agents. \textit{arXiv:2606.12587}, 2026.
+\bibitem{burns2023} C. Burns et al. Weak-to-Strong Generalization. \textit{arXiv:2312.09390}, 2023.
+\bibitem{bowman2022} S. Bowman et al. Measuring Progress on Scalable Oversight. \textit{arXiv:2211.03540}, 2022.
+\bibitem{greenblatt2023} R. Greenblatt et al. AI Control: Improving Safety Despite Intentional Subversion. \textit{arXiv:2312.06942}, 2023.
+\bibitem{rauba2026} P. Rauba et al. Multi-Agent Systems Should be Treated as Principal-Agent Problems. \textit{arXiv:2601.23211}, 2026.
+\bibitem{ying2026} Ying et al. Delegated Misalignment. \textit{EMNLP 2026}, pp.\ 9158--9173.
+\bibitem{shumailov2024} I. Shumailov et al. AI models collapse when trained on recursively generated data. \textit{Nature} 631, 755--759, 2024.
+\bibitem{soares2015} N. Soares et al. Corrigibility. \textit{AAAI Workshop}, 2015.
+\end{thebibliography}
+
+\end{document}
