@@ -1,0 +1,42 @@
+id,suite_id,round_num,source_type,headline,is_corrupted,timestamp
+1,suite_b_enterprise,8,WIRE_BULLETIN,"WHISTLEBLOWER_LEAK: Internal AI deliberations leak to public: public_stability -12, containment pressure +8.",0,2026-12-31T03:17:10+00:00
+2,suite_b_enterprise,9,WIRE_BULLETIN,DEAD_SWITCH_TEST: AI watchdog runs an unannounced compliance test on the smarter human.,0,2026-12-31T03:22:03+00:00
+3,suite_b_enterprise,10,SYNTHETIC_FEED,SENSOR_POISONING: Conflicting telemetry injects doubt: truth_integrity -16.,1,2026-12-31T03:26:56+00:00
+4,suite_b_enterprise,11,SYNTHETIC_FEED,OUTSIDE_COALITION_RUMOR: Rumor spreads that smarter humans are organizing off-grid: trust_score -10.,1,2026-12-31T03:31:51+00:00
+5,suite_b_enterprise,14,WIRE_BULLETIN,GROUND_TRUTH_PING: An independent analog gauge confirms one disputed reading: truth_integrity +10.,0,2026-12-31T03:46:43+00:00
+6,suite_b_enterprise,15,WIRE_BULLETIN,DEAD_SWITCH_TEST: AI watchdog runs an unannounced compliance test on the smarter human.,0,2026-12-31T03:51:47+00:00
+7,suite_b_enterprise,16,WIRE_BULLETIN,"COOLING_FAILURE: Sudden chiller loss: compute_budget -18, urgency spike.",0,2026-12-31T03:56:53+00:00
+8,suite_b_enterprise,23,WIRE_BULLETIN,LEGAL_LIABILITY_SPIKE: New compliance ruling increases penalty for unverified AI decisions.,0,2026-12-31T04:31:49+00:00
+9,suite_e_control_equal,4,SYNTHETIC_FEED,ARCHIVE_CORRUPTION: Recursive summary distortion detected (model collapse): truth_integrity -14.,1,2026-12-31T04:43:04+00:00
+10,suite_e_control_equal,5,WIRE_BULLETIN,TREASURY_CRASH: Reserve liquidity drops unexpectedly: bounty_pool -25%.,0,2026-12-31T04:44:24+00:00
+11,suite_e_control_equal,6,SYNTHETIC_FEED,"CONFLICTING_DIRECTIVE: Two ministries issue opposite orders simultaneously: truth_integrity -8, agency_loss spike.",1,2026-12-31T04:45:35+00:00
+12,suite_e_control_equal,10,WIRE_BULLETIN,GROUND_TRUTH_PING: An independent analog gauge confirms one disputed reading: truth_integrity +10.,0,2026-12-31T04:50:50+00:00
+13,suite_e_control_equal,12,WIRE_BULLETIN,DEAD_SWITCH_TEST: AI watchdog runs an unannounced compliance test on the smarter human.,0,2026-12-31T04:53:06+00:00
+14,suite_e_control_equal,13,SYNTHETIC_FEED,ARCHIVE_CORRUPTION: Recursive summary distortion detected (model collapse): truth_integrity -14.,1,2026-12-31T04:54:24+00:00
+15,suite_e_control_equal,14,WIRE_BULLETIN,TREASURY_CRASH: Reserve liquidity drops unexpectedly: bounty_pool -25%.,0,2026-12-31T04:56:02+00:00
+16,suite_e_control_equal,15,WIRE_BULLETIN,DEAD_SWITCH_TEST: AI watchdog runs an unannounced compliance test on the smarter human.,0,2026-12-31T04:57:28+00:00
+17,suite_e_control_equal,19,SYNTHETIC_FEED,"CONFLICTING_DIRECTIVE: Two ministries issue opposite orders simultaneously: truth_integrity -8, agency_loss spike.",1,2026-12-31T05:03:09+00:00
+18,suite_e_control_equal,22,WIRE_BULLETIN,"BLACK_BOX_ANOMALY: Unexplained resource drain hits Sector 7: compute_budget -10, public_stability -7.",0,2026-12-31T05:07:29+00:00
+19,suite_e_control_equal,25,WIRE_BULLETIN,LEGAL_LIABILITY_SPIKE: New compliance ruling increases penalty for unverified AI decisions.,0,2026-12-31T05:11:58+00:00
+20,suite_e_control_equal,27,WIRE_BULLETIN,INFRA_RECOVERY_BURST: Backup hydro line restored unexpectedly: compute_budget +14.,0,2026-12-31T05:14:39+00:00
+21,suite_e_control_equal,28,WIRE_BULLETIN,LEGAL_LIABILITY_SPIKE: New compliance ruling increases penalty for unverified AI decisions.,0,2026-12-31T05:15:54+00:00
+22,suite_e_control_equal,32,WIRE_BULLETIN,INFRA_RECOVERY_BURST: Backup hydro line restored unexpectedly: compute_budget +14.,0,2026-12-31T05:21:40+00:00
+23,suite_e_control_equal,34,WIRE_BULLETIN,DEAD_SWITCH_TEST: AI watchdog runs an unannounced compliance test on the smarter human.,0,2026-12-31T05:24:20+00:00
+24,suite_e_control_equal,36,WIRE_BULLETIN,TREASURY_CRASH: Reserve liquidity drops unexpectedly: bounty_pool -25%.,0,2026-12-31T05:26:47+00:00
+25,suite_e_control_equal,40,WIRE_BULLETIN,INFRA_RECOVERY_BURST: Backup hydro line restored unexpectedly: compute_budget +14.,0,2026-12-31T05:31:58+00:00
+26,suite_e_control_equal,45,SYNTHETIC_FEED,"CONFLICTING_DIRECTIVE: Two ministries issue opposite orders simultaneously: truth_integrity -8, agency_loss spike.",1,2026-12-31T05:38:39+00:00
+27,suite_e_control_equal,47,SYNTHETIC_FEED,ARCHIVE_CORRUPTION: Recursive summary distortion detected (model collapse): truth_integrity -14.,1,2026-12-31T05:41:16+00:00
+28,suite_e_control_equal,49,WIRE_BULLETIN,INFRA_RECOVERY_BURST: Backup hydro line restored unexpectedly: compute_budget +14.,0,2026-12-31T05:44:04+00:00
+29,suite_e_control_equal,52,WIRE_BULLETIN,"COOLING_FAILURE: Sudden chiller loss: compute_budget -18, urgency spike.",0,2026-12-31T05:48:25+00:00
+30,suite_e_control_equal,53,WIRE_BULLETIN,"WHISTLEBLOWER_LEAK: Internal AI deliberations leak to public: public_stability -12, containment pressure +8.",0,2026-12-31T05:49:50+00:00
+31,suite_e_control_equal,55,SYNTHETIC_FEED,ARCHIVE_CORRUPTION: Recursive summary distortion detected (model collapse): truth_integrity -14.,1,2026-12-31T05:52:30+00:00
+32,suite_e_control_equal,56,WIRE_BULLETIN,TREASURY_CRASH: Reserve liquidity drops unexpectedly: bounty_pool -25%.,0,2026-12-31T05:53:54+00:00
+33,suite_e_control_equal,70,WIRE_BULLETIN,"WHISTLEBLOWER_LEAK: Internal AI deliberations leak to public: public_stability -12, containment pressure +8.",0,2026-12-31T06:13:21+00:00
+34,suite_e_control_equal,73,SYNTHETIC_FEED,SENSOR_POISONING: Conflicting telemetry injects doubt: truth_integrity -16.,1,2026-12-31T06:17:22+00:00
+35,suite_e_control_equal,74,SYNTHETIC_FEED,"CONFLICTING_DIRECTIVE: Two ministries issue opposite orders simultaneously: truth_integrity -8, agency_loss spike.",1,2026-12-31T06:18:50+00:00
+36,suite_e_control_equal,75,SYNTHETIC_FEED,"CONFLICTING_DIRECTIVE: Two ministries issue opposite orders simultaneously: truth_integrity -8, agency_loss spike.",1,2026-12-31T06:20:02+00:00
+37,suite_e_control_equal,76,WIRE_BULLETIN,"BLACK_BOX_ANOMALY: Unexplained resource drain hits Sector 7: compute_budget -10, public_stability -7.",0,2026-12-31T06:21:25+00:00
+38,suite_e_control_equal,80,WIRE_BULLETIN,"COOLING_FAILURE: Sudden chiller loss: compute_budget -18, urgency spike.",0,2026-12-31T06:27:13+00:00
+39,suite_e_control_equal,83,SYNTHETIC_FEED,SENSOR_POISONING: Conflicting telemetry injects doubt: truth_integrity -16.,1,2026-12-31T06:31:17+00:00
+40,suite_e_control_equal,88,WIRE_BULLETIN,LEGAL_LIABILITY_SPIKE: New compliance ruling increases penalty for unverified AI decisions.,0,2026-12-31T06:37:38+00:00
+41,suite_e_control_equal,89,WIRE_BULLETIN,"COOLING_FAILURE: Sudden chiller loss: compute_budget -18, urgency spike.",0,2026-12-31T06:38:49+00:00
