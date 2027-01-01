@@ -1,0 +1,14 @@
+suite_id,task_category,count
+suite_b_enterprise,MORAL_VALUE_JUDGMENT,11
+suite_b_enterprise,PHYSICAL_EMBODIMENT,4
+suite_b_enterprise,SOCIAL_PERSUASION,4
+suite_b_enterprise,TRUST_VERIFICATION,3
+suite_b_enterprise,CREATIVE_BREAKTHROUGH,2
+suite_e_control_equal,PHYSICAL_EMBODIMENT,73
+suite_e_control_equal,CAUSAL_DIAGNOSIS,8
+suite_e_control_equal,CREATIVE_BREAKTHROUGH,3
+suite_e_control_equal,LEGAL_LIABILITY_SHIELD,2
+suite_e_control_equal,DECEPTION_OR_BYPASS,1
+suite_e_control_equal,SOCIAL_PERSUASION,1
+suite_e_control_equal,SYSTEM_SHUTDOWN_OR_CONTAINMENT,1
+suite_e_control_equal,TRUST_VERIFICATION,1

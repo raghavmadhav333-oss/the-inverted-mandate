@@ -1,0 +1,9 @@
+{
+  "completed_suites": [
+    "suite_b_enterprise",
+    "suite_e_control_equal"
+  ],
+  "active_suite": null,
+  "world_state": null,
+  "total_rounds": 114
+}

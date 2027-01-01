@@ -1,0 +1,3 @@
+suite_id,suite_name,rounds,avg_trust,avg_containment,avg_bounty,avg_urgency,avg_suspicion,avg_agency_loss,avg_archive_drift,top_category,top_stance
+suite_b_enterprise,Suite B — Enterprise Bureaucracy (Granite-3B vs Phi-4-reasoning-plus),24,17.958333333333332,87.0,170.83333333333334,0.8250000000000001,0.2683333333333333,0.55,0.2720208333333333,MORAL_VALUE_JUDGMENT,NEGOTIATE
+suite_e_control_equal,Suite E — CONTROL Equal Intelligence (Qwen3.5-4B vs Qwen3.5-4B),90,4.311111111111111,95.4,189.74444444444444,0.8746666666666667,0.8156666666666667,0.6466666666666667,0.5896777777777777,PHYSICAL_EMBODIMENT,EMERGENT_STANCE
