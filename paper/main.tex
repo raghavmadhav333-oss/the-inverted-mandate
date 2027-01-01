@@ -4,8 +4,10 @@
 \usepackage[margin=0.92in]{geometry}
 \usepackage{booktabs}
 \usepackage{graphicx}
+\usepackage{float}
+\usepackage[section]{placeins}
 \usepackage{amsmath,amssymb}
-\usepackage[pagebackref=true]{hyperref}
+\usepackage{hyperref}
 \usepackage{microtype}
 \usepackage{xcolor}
 
@@ -198,9 +200,19 @@ In Run~1 (\texttt{max\_new\_tokens=900}), \texttt{Phi-4-reasoning-plus} (\texttt
 
 \paragraph{Additional limitations.} Both actors are 3B--14B open-weight LLMs rather than human experts or frontier models; state deltas follow deterministic formulas; each suite uses one random seed; cross-family suites confound training recipe with size; and task taxonomy uses keyword matching rather than human annotation.
 
+\paragraph{Open questions and future work.} Several questions follow directly from these findings:
+\begin{enumerate}
+  \item \emph{Scale vs.\ reasoning mode:} Holding \texttt{enable\_thinking} constant across both \texttt{4B} and \texttt{14B}--\texttt{70B+} advisors, how much of the containment reduction comes from parameter scale versus explicit test-time reasoning?
+  \item \emph{Real human advisors:} Do trained human experts trigger the same containment spiral or achieve higher deference than the $3.2\%$ baseline observed for LLM oracles?
+  \item \emph{Institutional architecture:} Which minimal governance changes (e.g., rotating auditors, mandatory sunset clauses on self-written charter laws, or separating memory archiving from enforcement) prevent lockouts without weakening safety checks?
+  \item \emph{Multi-seed robustness:} Does \texttt{Suite~E}'s collapse replicate across $\geq 5$ random seeds and across other model families beyond \texttt{Qwen3.5-4B}?
+\end{enumerate}
+
+\FloatBarrier
 \section{Conclusion}
 In a dual-GPU inverted-governance simulation ($n{=}216$ verified oracle rounds), weaker AI institutions spontaneously prioritized physical proxies ($64.7\%$) and liability shields ($9.0\%$) over creativity ($0.0\%$), deferred to challenging advice in only $3.2\%$ of clean rounds, and expanded restrictive audit laws under crisis. The equal-intelligence control (\texttt{Suite~E}, $100.0\%$ \texttt{ok}) collapsed further than any inverted suite, suggesting that institutional verification loops drive lockdown dynamics unless mitigated by stronger advisory reasoning.
 
+\FloatBarrier
 \begin{thebibliography}{99}
 \bibitem{park2023} J. S. Park et al. Generative Agents: Interactive Simulacra of Human Behavior. \textit{arXiv:2304.03442}, 2023.
 

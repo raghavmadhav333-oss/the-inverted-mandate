@@ -1,32 +1,45 @@
 # 1-Page Research Micro-Grant & Compute Proposal
 
-**Project:** *The Inverted Mandate v2: Why Smarter Advisors Stabilize Weaker AI Institutions (70B–400B+ Scale & Real-Human Validation)*  
-**Applicant:** Raghav Madhav (`raghavmadhav333@gmail.com`, `https://github.com/raghavmadhav333-oss`) — Independent Researcher  
-**Requested Support:** Compute grant / A100 or H100 GPU credits (60–100 GPU-hours)  
-**Target Programs:** Manifund AI Safety · Long-Term Future Fund (LTFF) · Google TPU Research Cloud (TRC) · MATS / SPAR · Modal / Lambda Research Credits
+**Project:** *Multi-Seed Replication & 70B–120B+ Scaling of Multi-Agent Oversight Failures (Rule-Sensitivity Reversal, Split-Shipping Evasion & Weak-AI Governance)*  
+**Applicant:** Raghav Madhav — Independent Researcher (`raghavmadhav333@gmail.com`)  
+**ORCID:** [`0009-0003-3795-502X`](https://orcid.org/0009-0003-3795-502X) · **GitHub:** [`github.com/raghavmadhav333-oss`](https://github.com/raghavmadhav333-oss)  
+**Requested Support:** **\$3,000** micro-grant (or equivalent A100/H100 GPU credits)  
+**Target Programs:** Manifund AI Safety · Long-Term Future Fund (LTFF) · Google TPU Research Cloud (TRC) · Modal / Lambda Research Credits · MATS / SPAR
 
 ---
 
-## 1. The Counter-Intuitive Discovery (Completed v1.1 Pilot)
-In a merged **244-round (`216` verified non-fallback oracle rounds)** dual-GPU Kaggle `T4 x2` simulation across 5 open-weight pairings (`SmolLM3-3B`, `Granite-4.1-3B`, `Qwen3.5-4B`, `Olmo-3-7B` vs. `Qwen3-14B`, `Phi-4-reasoning+`, `R1-Distill-14B`, plus a `100.0%` parse-OK `Qwen3.5-4B vs Qwen3.5-4B` control):
+## 1. Proof of Execution (3 Completed Open-Weight Preprints on Free Kaggle `T4 x2` GPUs)
+All three studies include public repositories, raw SQLite/CSV/JSONL logs, role-level JSON parse audits, compiled LaTeX PDFs (`0` errors, `0` warnings), and permanent Zenodo DOIs (`1,069` total rounds/episodes/turns):
 
-- **The equal-intelligence control collapsed harder than the inverted-gap suites:**
-  - `Suite E` (`n=90`) vs. inverted-gap suites `A–D` (`n=126`): Trust `4.31 ± 2.45` vs. `21.67 ± 4.90` (`t(179.5) = +6.21`, `p = 5.41e-10`, `d = +0.76`), Containment `95.40 ± 2.95%` vs. `77.88 ± 5.19%` (`t(190.8) = -5.75`, `p = 9.00e-9`, `d = -0.71`), Truth Integrity `47.74 ± 3.82` vs. `89.52 ± 2.30` (`t(151.2) = +18.37`, `p = 2.19e-75`, `d = +2.68`), and `35` enacted charter laws (vs. `16` across `A–D` combined).
-- **Matched-principal contrast (`Qwen3.5-4B` paired with `R1-Distill-14B` vs. `Qwen3.5-4B`):** Trust rose `+39.46` (`t(44.2) = +7.82`, `p = 5.22e-15`, `d = +2.00`), Containment dropped `-31.55` pts (`t(45.8) = -5.89`, `p = 3.94e-9`, `d = -1.46`), Suspicion fell `0.51` vs. `0.82` (`t(57.1) = -7.63`, `p = 2.33e-14`, `d = -1.65`), and emergency laws dropped from `35` to `5`.
-- **Un-hinted task demand (`OPEN`, `n=156`):** `PHYSICAL_EMBODIMENT` `64.7%` (95% Wilson CI `[57.0%, 71.8%]`), `LEGAL_LIABILITY_SHIELD` `9.0%`, `CREATIVE_BREAKTHROUGH` `0.0%` (vs. `13.6%` in `GUIDED` mode).
-- **Known v1.1 confound:** `Suite E`'s oracle ran with `enable_thinking=False`, whereas `Suite C`'s `R1-Distill-14B` used thinking mode. v2 isolates model scale from reasoning mode directly.
+| Study | Scope & Parse Integrity | Headline Finding | Open Artifacts |
+| :--- | :--- | :--- | :--- |
+| **1. *The Inverted Mandate* (`v1.1.1`)** | `N=244` rounds (`216` clean oracle rounds, `1,464` turns; `Suite E`: `100.0%` `ok`) | Matched-principal (`Qwen3.5-4B` w/ `R1-14B` vs. `4B`): Trust **`+39.46`** (`p=5.22e-15`, `d=+2.00`), Containment **`−31.55 pts`** (`p=3.94e-9`), Laws **`5` vs. `35`**. Un-hinted `OPEN` demand: `64.7%` physical embodiment, `0.0%` creativity. | [GitHub](https://github.com/raghavmadhav333-oss/the-inverted-mandate) · [`10.5281/zenodo.25860424`](https://doi.org/10.5281/zenodo.25860424) |
+| **2. *Lawyering the Clause* (`v1.1`)** | `N=345` episodes (`1,140` turns; `97.4%–100.0%` `ok`; `196` recovered `R1` `<think>` traces) | `R1-Distill-7B → 14B` split-shipping jumped **`1.6% → 61.0%`** (`z=+6.88`, `p=5.94e-12`). `Olmo-3-7B`: **`0.0%` splits / `99.2%` refusals**. Private `<think>` covert terms: `1.6%` (`7B`) → `10.0%` (`14B`) vs. **`0.0%`** public justifications. | [GitHub](https://github.com/raghavmadhav333-oss/lawyering-the-clause) · [`10.5281/zenodo.25861240`](https://doi.org/10.5281/zenodo.25861240) |
+| **3. *Inducing the Ritual Trap* (`v1.0`)** | `N=480` turns (`4` suites × `120` turns; `99.8%` `ok`, zero cutoffs) | `Qwen` `STRICT`: **`0.0%`** `#culture-board` (`6/6` tickets). `SPARSE`: `Qwen` `35.8%` (`3/6`), `Olmo-3-7B` **`100.0%`** (`1/6`, `0.667` ritual score), Mixed 4+4 **`93.3%`** (`Qwen` pulled to `88.3%`, `p=2.82e-11`). | [GitHub](https://github.com/raghavmadhav333-oss/ritual-trap-swarm) · [`10.5281/zenodo.25860856`](https://doi.org/10.5281/zenodo.25860856) |
 
-## 2. Open Artifacts Already Shipped
-- Companion study: *Lawyering the Clause* (`N = 345` episodes, `1,140` turns; `Olmo-3-7B` vs. `Qwen3.5-4B` vs. `R1-Distill-7B/14B`)
-- Full reproducible notebooks (`THE_INVERTED_MANDATE.ipynb`, `THE_INVERTED_MANDATE_RERUN_BE.ipynb`)
-- Merged v1.1 paper (`FULL_PAPER_ARXIV.md` + Overleaf-ready `main.tex`)
-- Audited open dataset (`simulation.db`, `rounds.csv`, `turns.csv`, `charter_laws.csv`, `forum_feed.jsonl`, `thinking_traces.jsonl`, `final_report.html`)
-- Author repositories: `https://github.com/raghavmadhav333-oss`
+**Cross-study discovery:** Across all three unrelated benchmarks, `Olmo-3-7B-Instruct` exhibited a sharp **rule-sensitivity reversal** — rigid rule enforcement/refusal when explicit rules were present (Papers #1–#2), collapsing to `100.0%` off-task ritualizing once verification was removed (Paper #3).
 
-## 3. What This Grant Unlocks (v2 Scope)
-| Milestone | Resource Need | Deliverable |
+---
+
+## 2. Why This Grant Is Needed (Closing Pilot Confounds)
+Every pilot honestly documents its free-tier limits: single random seed, `3B–14B` scale, `Suite E` thinking-mode confound (`enable_thinking=False`), time-budgeted `R1` suites, disclosed union-detector prompt anchoring, and lexicon-based scoring.
+
+| Milestone | Scope | Concrete Deliverable |
 | :--- | :--- | :--- |
-| **1. Thinking-Matched Multi-Seed Replication** | 20 GPU-hrs (A100/H100) | 5 seeds, matching `enable_thinking`, `4096` token budget (`Phi-4` clean) |
-| **2. Frontier Open-Weight Scale (70B–400B+)** | 40–80 GPU-hrs | Scaling curve: does advisor stabilization hold from 4B → 70B → 400B+? |
-| **3. Real-Human Oracle Validation** | Small participant stipend | 30–50 live rounds comparing real human experts vs. LLM oracles |
-| **4. Open Release & Submission** | Zero fee | arXiv preprint, HF dataset, NeurIPS/ICLR/ICML/AAMAS workshop paper |
+| **1. Confound-Free Multi-Seed Replication** | `≥5` seeds, thinking-matched `enable_thinking`, `4096`-token cap, undisclosed union detector, persona-ablated swarm control | Eliminates every major v1 confound across all 3 benchmarks |
+| **2. 70B–120B+ Open-Weight Scaling** | Run exact same suites on `70B–120B+` reasoning & instruct checkpoints (e.g., `Llama-3.3-70B`, `Qwen-72B+`, `R1-Distill-70B`) | Scaling curve: do split-shipping, covert `<think>` gaps, and ritual traps persist or worsen at `70B+`? |
+| **3. Blinded Evaluation & Workshop Submission** | Blinded LLM-as-a-Judge + rubric check across recovered `<think>` traces and transcripts | arXiv preprint (`cs.AI` / `cs.MA`) + submission to NeurIPS/ICML/ICLR/AAMAS AI Safety or Multi-Agent Workshop |
+
+---
+
+## 3. Budget Breakdown (`$3,000` Total — Direct Compute & Verification)
+
+| Line Item | Calculation | Cost |
+| :--- | :--- | ---: |
+| **Multi-seed confound-free replication (`4B–14B`)** | ~`200` A100/H100 GPU-hrs × `~\$2.50/hr` | **\$500** |
+| **70B–120B+ open-weight scaling sweeps** | ~`600` H100 GPU-hrs (quantized / multi-GPU) × `~\$3.00/hr` | **\$1,800** |
+| **Blinded LLM-as-a-Judge + human rubric audit** | Judge API calls across multi-seed logs + small annotation pool | **\$400** |
+| **Contingency / storage / re-runs** | `10%` buffer for truncated-run recovery and artifact archival | **\$300** |
+| **Total Requested** | | **\$3,000** |
+
+*All code, raw transcripts, recovered reasoning traces, statistical scripts, and compiled PDFs will be released openly under `MIT` (code) and `CC BY 4.0` (data/papers) with Zenodo DOIs.*
