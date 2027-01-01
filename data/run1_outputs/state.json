@@ -1,0 +1,12 @@
+{
+  "completed_suites": [
+    "suite_a_extreme_gap",
+    "suite_b_enterprise",
+    "suite_c_modern_cot",
+    "suite_d_closing_gap",
+    "suite_e_control_equal"
+  ],
+  "active_suite": null,
+  "world_state": null,
+  "total_rounds": 242
+}
